@@ -1,0 +1,14 @@
+<h1>Products</h1>
+<p class="error" *ngIf="message">{{ message }}</p>
+
+<section class="grid">
+  <article class="card" *ngFor="let product of products">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <p><strong>{{ product.price | currency }}</strong></p>
+    <p>Stock: {{ product.stock }}</p>
+    <button (click)="addToCart(product)" [disabled]="product.stock < 1">Add to cart</button>
+  </article>
+</section>
+
+<p *ngIf="products.length === 0 && !message">No products available.</p>

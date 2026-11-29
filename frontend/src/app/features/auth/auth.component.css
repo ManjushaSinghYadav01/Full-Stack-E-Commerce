@@ -1,0 +1,5 @@
+form { max-width: 420px; display: grid; gap: 14px; background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+label { display: grid; gap: 6px; }
+input { border: 1px solid #bbb; border-radius: 5px; padding: 10px; }
+.actions { display: flex; gap: 10px; }
+button { border: 0; border-radius: 5px; background: #4f46e5; color: white; padding: 10px 14px; }

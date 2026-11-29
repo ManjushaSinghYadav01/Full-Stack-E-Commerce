@@ -1,0 +1,22 @@
+<h1>Authentication</h1>
+
+<form (ngSubmit)="login()">
+  <label>Name (registration only)
+    <input [(ngModel)]="name" name="name" placeholder="Demo User">
+  </label>
+
+  <label>Email
+    <input [(ngModel)]="email" name="email" type="email" required>
+  </label>
+
+  <label>Password
+    <input [(ngModel)]="password" name="password" type="password" minlength="6" required>
+  </label>
+
+  <div class="actions">
+    <button type="button" (click)="register()">Register</button>
+    <button type="submit">Login</button>
+  </div>
+</form>
+
+<p [class.success]="success" [class.error]="!success" *ngIf="message">{{ message }}</p>
