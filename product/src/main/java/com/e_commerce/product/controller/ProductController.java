@@ -22,8 +22,13 @@ public class ProductController {
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary="Create product")
     public ProductResponse create(@Valid @RequestBody ProductRequest request) { return service.create(request); }
+    
     @GetMapping public List<ProductResponse> getAll() { return service.getAll(); }
+    
     @GetMapping("/{id}") public ProductResponse getById(@PathVariable Long id) { return service.getById(id); }
+    
     @PutMapping("/{id}") public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) { return service.update(id,request); }
+    
+    @Operation(summary="Delete product")
     @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id) { service.delete(id); }
 }
