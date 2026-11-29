@@ -87,4 +87,11 @@ During checkout, the **Order** service executes the following steps:
 
 > **Current Limitations:** The checkout flow saves only the order summary (not individual order line items) and does not decrement product stock or process payments.
  
-  * 
+## API Documentation (Swagger / OpenAPI)
+
+Each service uses **Springdoc OpenAPI** to auto-generate interactive Swagger UI documentation using controller-level annotations:
+
+* `@Tag` — Groups endpoints by controller/domain in Swagger UI.
+* `@Operation` / `@Operation(summary = ...)` — Provides short descriptions for individual API endpoints.
+
+> **Note:** No global `OpenAPI` `@Bean` configuration is defined yet, so Swagger UI uses Springdoc's default top-level API title and version metadata. 
